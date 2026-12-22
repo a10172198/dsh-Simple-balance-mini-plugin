@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="balanceGlanceWallet" x1="6" y1="10" x2="30" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1BA39B"/>
+      <stop offset="1" stop-color="#2B72CF"/>
+    </linearGradient>
+  </defs>
+  <path d="M9.4 10.5h17.2A4.4 4.4 0 0 1 31 14.9v11.2a4.4 4.4 0 0 1-4.4 4.4H9.4A4.4 4.4 0 0 1 5 26.1V14.9a4.4 4.4 0 0 1 4.4-4.4Z" fill="url(#balanceGlanceWallet)"/>
+  <path d="M5.8 15.7h20.7a3.1 3.1 0 0 1 0 6.2h-4.2" fill="none" stroke="#F1FBFF" stroke-opacity=".5" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M23.3 16.1h6.6a3.2 3.2 0 0 1 0 6.4h-6.6a3.2 3.2 0 0 1 0-6.4Z" fill="#F8FDFF"/>
+  <circle cx="27.3" cy="19.3" r="1.25" fill="#236BC4"/>
+  <path d="M9.9 25.3h3.6l1.5-2.7 2.1 4 1.8-3.1h1.8" fill="none" stroke="#ECFCFF" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,4 @@
+# Mounts the balance glance Host half and its Web Client overlay.
+- insert:
+    - id: balance-glance
+      name: '@local/dsh-balance-glance'

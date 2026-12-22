@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Balance glance",
+    "description": "Keeps DeepSeek account balance, today's spend, and this month's spend directly visible in DSH's native status bar below the composer, with no click needed. The balance includes top-up and bonus credit; today and this month follow Beijing time (UTC+8). Soft gradients distinguish the three readings: balance is blue, today's spend is emerald, and this month's spend is violet. Light mode gets muted jewel inks while dark mode gets gentle pastels, automatically following the DSH theme. Data refreshes automatically every 60 seconds and catches up when the window becomes visible again; a refresh button is also available. On failure, the last successful values remain on screen but are visibly marked as not updated as of their last timestamp; first-load errors and unavailable usage show a visible short reason. Refresh results are announced to screen readers. Requests run only on the Host against the official DeepSeek Platform and the account token never reaches the browser. Balance works with a signed-in DSH DeepSeek account or an API key; today and this month require the signed-in DSH account and use the Platform's private usage endpoint, so those totals may be temporarily unavailable if the endpoint changes."
+  }
+}
