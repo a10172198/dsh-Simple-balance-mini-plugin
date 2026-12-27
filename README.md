@@ -2,11 +2,13 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-一个为 DeepSeek Harness（DSH）`0.3.0-rc.4` 编写的开源本地插件。它在对话输入区下方的原生底部状态栏中保留一行常驻读数（位于原生会话统计与上下文占用之后），直接显示：
+一个为 DeepSeek Harness（DSH）`0.3.0-rc.4` 至 `0.4.0-rc.1` 编写的开源插件。它在对话输入区下方的原生底部状态栏中保留一行常驻读数（位于原生会话统计与上下文占用之后），直接显示：
 
 > 余额 ¥84.59　│　今日 ¥31.70　│　本月 ¥136.82
 
 余额、今日消费和本月消费打开对话即可看到，不需要先点击小鲸鱼或打开面板。每 60 秒自动刷新；回到窗口时会按需补刷。读数右侧的刷新按钮只用于立即更新，不是查看数据的前提。
+
+> **版本要求**：`1.2.0` 起支持 DSH `0.4.0-rc.1`（`engines.dsh` 为 `^0.3.0-rc.4 || ^0.4.0-rc.1`），同时保留 `0.3.0-rc.4` 兼容。若 DSH 显示 `incompatible-version`，请更新到本版本后在插件管理器中重新启用。
 
 ## 功能
 
@@ -61,7 +63,7 @@
 | 今日 | 翡翠绿 | `#196b3a → #1a7d41`（6.55 → 5.18） | `#92e1b0 → #5ed48a`（11.83 → 9.78） |
 | 本月 | 鸢尾紫 | `#572ca4 → #6833c6`（9.12 → 7.30） | `#d4c8fb → #beaafa`（11.68 → 8.96） |
 
-表中颜色/对比度是按 DSH `0.3.0-rc.4` 的 `design-platform.css` token 计算的名义值；两端均达到普通文本 ≥ 5:1。实际颜色随主题 token 变化，并非截图取色。过期旧值、首次失败占位、加载占位以及部分降级时不可用的今日/本月读数回到中性次级色。
+表中颜色/对比度是按 DSH `0.3.0-rc.4` 的 `design-platform.css` token 计算的名义值；两端均达到普通文本 ≥ 5:1。实际颜色随主题 token 变化，并非截图取色。过期旧值、首次失败占位、加载占位以及部分降级时不可用的今日/本月读数回到中性次级色。`0.4.0-rc.1` 上已核对本插件使用的 `webServer.register`、`deepseekAccount.getPlatformSession()`、`credentials.resolve()`、`conversation.composer.dock` 槽位与 `locale.register`，升级指南未列出影响这些表面的变更。
 
 ## 开发与验证
 
@@ -86,11 +88,15 @@ npm run syntax
 
 测试覆盖 20 项：北京时间与跨月边界、钱包与消费解析（含零用量）、平台错误分类、用量接口降级、账号会话路径、API Key 回退以及敏感令牌不外泄。接口字段和平台请求头的行为参考了 DSH 0.3.0-rc.4 自带的账号实现，以及社区公开的 DeepSeek 用量接口说明；本插件代码和图标为独立实现。
 
+## 更新日志
+
+- **1.2.0**：放宽 `engines.dsh` 为 `^0.3.0-rc.4 || ^0.4.0-rc.1`，修复在 DSH `0.4.0-rc.1` 上因陈旧版本声明被拒绝加载（`incompatible-version`）的问题；补齐 `homepage`、`repository`、`bugs`、`keywords` 元数据，指向 [GitHub 仓库](https://github.com/a10172198/dsh-Simple-balance-mini-plugin)；同步仓库的 README、LICENSE 与 CI 配置。功能代码未改动。
+
 提交前请确认 `npm test` 与 `npm run syntax` 均通过。问题反馈请使用 GitHub Issues；请勿在 Issue 中粘贴账号令牌、API Key 或完整上游响应。
 
 ## English
 
-Balance glance is an MIT-licensed local plugin for DeepSeek Harness (DSH) `0.3.0-rc.4`. It keeps your DeepSeek balance, today's spend, and the current month's spend visible in the composer status bar. The three values refresh every 60 seconds, follow Beijing time (UTC+8), and use muted theme-aware gradients; failed requests never masquerade as zero. Account tokens stay in the Host process and never reach the browser.
+Balance glance is an MIT-licensed plugin for DeepSeek Harness (DSH) `0.3.0-rc.4` through `0.4.0-rc.1`. It keeps your DeepSeek balance, today's spend, and the current month's spend visible in the composer status bar. The three values refresh every 60 seconds, follow Beijing time (UTC+8), and use muted theme-aware gradients; failed requests never masquerade as zero. Account tokens stay in the Host process and never reach the browser. Version `1.2.0` widens `engines.dsh` to `^0.3.0-rc.4 || ^0.4.0-rc.1` so the plugin loads on DSH `0.4.0-rc.1`, and adds the [GitHub repository](https://github.com/a10172198/dsh-Simple-balance-mini-plugin) metadata.
 
 To install, clone this repository and select its root directory (the directory containing `package.json`) via **Plugins → Add plugin** in DSH. No dependencies or build step are required. Today's and this month's spend rely on DeepSeek Platform's private, login-backed usage endpoint and may temporarily become unavailable if that endpoint changes; balance remains available through the signed-in account or a configured `DEEPSEEK_API_KEY` (balance only with an API key). Run `npm test` and `npm run syntax` to validate the plugin. Full documentation is currently in Chinese above.
 
